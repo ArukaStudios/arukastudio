@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArukaStudio – Creator Tools für Windows</title>
+<meta name="description" content="ArukaStudio: Kompressor, KI-Hochskalierer, automatische Untertitel und Shorts Maker – alles lokal auf deinem PC.">
+<meta property="og:title" content="ArukaStudio – Creator Tools">
+<meta property="og:description" content="Kompressor, KI-Hochskalierer, Untertitel und Shorts Maker. Einmal kaufen, für immer nutzen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b26cff'/%3E%3Cstop offset='1' stop-color='%236d8bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cg fill='%23fff'%3E%3Crect x='17' y='17' width='13' height='13' rx='3.5'/%3E%3Crect x='34' y='17' width='13' height='13' rx='3.5'/%3E%3Crect x='17' y='34' width='13' height='13' rx='3.5'/%3E%3Crect x='34' y='34' width='13' height='13' rx='3.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0a12;--card:rgba(22,20,33,.72);--line:#2a2640;--txt:#f1eefa;--mut:#9a93b4;--acc:#b26cff;--acc2:#6d8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hintergrund */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(10px)}
+.b1{width:80vmax;height:80vmax;left:-30vmax;top:-35vmax;background:radial-gradient(circle,rgba(178,108,255,.45),transparent 62%);animation:f1 26s ease-in-out infinite alternate}
+.b2{width:75vmax;height:75vmax;right:-30vmax;bottom:-35vmax;background:radial-gradient(circle,rgba(109,139,255,.38),transparent 62%);animation:f2 30s ease-in-out infinite alternate}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(214,190,255,.09) 1px,transparent 1.2px);background-size:30px 30px;
+-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 70%)}
+@keyframes f1{to{transform:translate(12vmax,10vmax) scale(1.1)}}
+@keyframes f2{to{transform:translate(-10vmax,-8vmax) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+
+/* Kopfzeile */
+nav{max-width:1080px;margin:0 auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+
+main{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:46px 0}
+
+/* Hero */
+.hero{text-align:center;padding:56px 0 40px}
+.hero .icon{width:104px;height:104px;margin:0 auto 26px;filter:drop-shadow(0 18px 40px rgba(178,108,255,.45))}
+.kicker{font-size:12px;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:18px}
+.hero p.lead{font-size:clamp(16px,2.3vw,19px);color:var(--mut);max-width:620px;margin:0 auto 32px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;
+border:1px solid var(--line);background:var(--card);transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn.main{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 10px 30px rgba(178,108,255,.35)}
+.btn.main:hover{box-shadow:0 14px 40px rgba(178,108,255,.5)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.meta{margin-top:16px;color:var(--mut);font-size:13px}
+
+/* Werkzeuge */
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.5px;text-align:center;margin-bottom:10px}
+.sub{color:var(--mut);text-align:center;max-width:560px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+transition:border-color .2s,transform .2s}
+.card:hover{border-color:#b26cff88;transform:translateY(-3px)}
+.card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;
+background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.card h3{font-size:19px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tag{font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 7px;border-radius:6px;background:#251b3d;color:#d7b0ff}
+.card p{color:var(--mut);font-size:15px}
+.card ul{margin-top:12px;list-style:none;display:grid;gap:6px}
+.card li{color:var(--txt);font-size:14px;padding-left:22px;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+
+/* Vorteile */
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.perk{text-align:center;padding:22px 16px}
+.perk .e{font-size:30px;margin-bottom:8px}
+.perk b{display:block;margin-bottom:4px}
+.perk span{color:var(--mut);font-size:14px}
+
+/* Preis */
+.price{max-width:520px;margin:0 auto;text-align:center;padding:34px 28px;border-radius:24px;background:var(--card);
+border:1px solid transparent;background-clip:padding-box;position:relative;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.price::before{content:"";position:absolute;inset:-1px;border-radius:25px;padding:1px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.price .amount{font-size:58px;font-weight:800;letter-spacing:-2px;margin:6px 0 2px}
+.price .once{color:var(--mut);margin-bottom:20px}
+.price ul{list-style:none;text-align:left;display:grid;gap:9px;margin:0 auto 26px;max-width:330px}
+.price li{padding-left:26px;position:relative}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+
+/* Schritte */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+background:linear-gradient(135deg,var(--acc),var(--acc2));margin-bottom:14px}
+.step b{display:block;margin-bottom:6px;font-size:17px}
+.step p{color:var(--mut);font-size:14px}
+
+/* Hinweis + FAQ */
+.note{display:flex;gap:14px;align-items:flex-start;background:rgba(109,139,255,.08);border:1px solid rgba(109,139,255,.3);border-radius:16px;padding:18px 20px;
+max-width:760px;margin:26px auto 0;font-size:14px;color:var(--mut)}
+.note b{color:var(--txt)}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:0 auto}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.spec.rec{border-color:#b26cff66}
+.spec h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14px}
+.spec dt{color:var(--mut)}
+.spec dd{margin:0}
+.specnote{max-width:860px;margin:14px auto 0;text-align:center;color:var(--mut);font-size:13px}
+.req{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.req span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mut)}
+
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 22px 50px}
+footer a{color:var(--txt)}
+
+@media (max-width:820px){.grid,.perks,.steps,.specs{grid-template-columns:1fr}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div></div>
+
+<nav>
+  <a class="logo" href="#">
+    <svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b26cff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient></defs>
+    <rect width="64" height="64" rx="15" fill="url(#lg)"/><g fill="#fff"><rect x="17" y="17" width="13" height="13" rx="3.5"/><rect x="34" y="17" width="13" height="13" rx="3.5"/><rect x="17" y="34" width="13" height="13" rx="3.5"/><rect x="34" y="34" width="13" height="13" rx="3.5"/></g></svg>
+    ArukaStudio
+  </a>
+  <div class="lang"><button data-l="de">DE</button><button data-l="en">EN</button></div>
+</nav>
+
+<main>
+  <section class="hero">
+    <svg class="icon" viewBox="0 0 64 64"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b26cff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient></defs>
+    <rect width="64" height="64" rx="15" fill="url(#hg)"/><g fill="#fff"><rect x="17" y="17" width="13" height="13" rx="3.5"/><rect x="34" y="17" width="13" height="13" rx="3.5"/><rect x="17" y="34" width="13" height="13" rx="3.5"/><rect x="34" y="34" width="13" height="13" rx="3.5"/></g></svg>
+    <div class="kicker grad" data-t="kicker">Creator Tools für Windows</div>
+    <h1><span data-t="h1a">Deine Videos.</span><br><span class="grad" data-t="h1b">Schneller fertig.</span></h1>
+    <p class="lead" data-t="lead">Videos verkleinern, Bilder mit KI schärfen, automatische Untertitel und TikToks aus langen Videos – alles in einer App, alles auf deinem eigenen PC.</p>
+    <div class="ctas">
+      <a class="btn main" id="dl" href="https://github.com/ArukaStudios/arukastudio-updates/releases/download/setup/ArukaStudio-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+        <span data-t="dl">Kostenlos herunterladen</span></a>
+      <a class="btn" href="https://discord.gg/FppCZ9S7xJ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#8b9bff"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.7.2 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.8ZM8.3 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+        <span data-t="buy">Kaufen auf Discord</span></a>
+    </div>
+    <div class="meta" data-t="meta">Windows 10 / 11 · Deutsch &amp; English · Freischalten mit Lizenzschlüssel</div>
+  </section>
+
+  <section id="tools">
+    <h2 data-t="toolsH">Vier Werkzeuge. Eine App.</h2>
+    <p class="sub" data-t="toolsSub">Kein Abo, kein Upload in irgendeine Cloud – deine Dateien bleiben auf deinem PC.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🗜️</div><h3 data-t="t1">Kompressor</h3>
+        <p data-t="t1p">Videos, Bilder und Musik kleiner machen – meistens 50–80 % kleiner, ohne sichtbaren Unterschied.</p>
+        <ul><li data-t="t1a">Zielgröße wählen, z. B. 10 MB für Discord</li><li data-t="t1b">MP4, JPG, PNG, WebP, MP3</li></ul></div>
+      <div class="card"><div class="ic">✨</div><h3><span data-t="t2">Hochskalierer</span> <span class="tag" data-t="ai">KI</span></h3>
+        <p data-t="t2p">Unscharfe oder kleine Bilder mit KI schärfer und 2× oder 4× größer machen.</p>
+        <ul><li data-t="t2a">Für Fotos und Anime/Zeichnungen</li><li data-t="t2b">Nutzt deine Grafikkarte</li></ul></div>
+      <div class="card"><div class="ic">💬</div><h3><span data-t="t3">Untertitel</span> <span class="tag" data-t="ai">KI</span></h3>
+        <p data-t="t3p">Die KI hört zu und schreibt automatisch Untertitel – mit Editor zum Korrigieren und Gestalten.</p>
+        <ul><li data-t="t3a">Stile wie TikTok, Karaoke, Neon</li><li data-t="t3b">Ins Video brennen oder als SRT speichern</li></ul></div>
+      <div class="card"><div class="ic">📱</div><h3><span data-t="t4">Shorts Maker</span> <span class="tag" data-t="ai">KI</span></h3>
+        <p data-t="t4p">Findet die besten Momente in langen Videos und macht daraus fertige TikToks, Reels und Shorts.</p>
+        <ul><li data-t="t4a">Hochformat 9:16 mit Gesichtsverfolgung</li><li data-t="t4b">Untertitel gleich mit drin</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="perks">
+      <div class="perk"><div class="e">🔒</div><b data-t="p1">Alles lokal</b><span data-t="p1s">Deine Videos verlassen nie deinen PC.</span></div>
+      <div class="perk"><div class="e">♾️</div><b data-t="p2">Einmal zahlen</b><span data-t="p2s">Kein Abo. Für immer deins.</span></div>
+      <div class="perk"><div class="e">🚀</div><b data-t="p3">Updates inklusive</b><span data-t="p3s">Neue Funktionen mit einem Klick.</span></div>
+    </div>
+  </section>
+
+  <section id="preis">
+    <h2 data-t="priceH">Ein Preis. Für immer.</h2>
+    <p class="sub" data-t="priceSub">Lade ArukaStudio kostenlos runter und schalte es frei, wenn du es kaufst.</p>
+    <div class="price">
+      <div class="kicker grad" data-t="lifetime">Lifetime-Lizenz</div>
+      <div class="amount">39,99 €</div>
+      <div class="once" data-t="once">einmalig · kein Abo</div>
+      <ul>
+        <li data-t="pr1">Alle 4 Werkzeuge</li>
+        <li data-t="pr2">Alle zukünftigen Updates</li>
+        <li data-t="pr3">Deutsch &amp; English</li>
+        <li data-t="pr4">Persönlicher Support auf Discord</li>
+      </ul>
+      <a class="btn main" href="https://discord.gg/FppCZ9S7xJ" target="_blank" rel="noopener"><span data-t="buy2">Jetzt auf Discord kaufen</span></a>
+    </div>
+  </section>
+
+  <section id="so">
+    <h2 data-t="howH">So einfach geht's</h2>
+    <p class="sub" data-t="howSub">In ein paar Minuten startklar.</p>
+    <div class="steps">
+      <div class="step"><b data-t="s1">Herunterladen &amp; installieren</b><p data-t="s1p">Setup laden, starten, Sprache und Ordner wählen – fertig.</p></div>
+      <div class="step"><b data-t="s2">Auf Discord kaufen</b><p data-t="s2p">Schick uns die Geräte-ID, die ArukaStudio dir beim Start zeigt.</p></div>
+      <div class="step"><b data-t="s3">Schlüssel einfügen</b><p data-t="s3p">Du bekommst deinen Lizenzschlüssel – einfügen und loslegen.</p></div>
+    </div>
+    <div class="note"><div style="font-size:22px">🛡️</div><div><b data-t="ssH">Windows zeigt eine Warnung?</b>
+      <span data-t="ssP">Bei neuen Programmen zeigt Windows manchmal „Der Computer wurde durch Windows geschützt“. Klick dann auf „Weitere Informationen“ und „Trotzdem ausführen“.</span></div></div>
+  </section>
+
+  <section id="specs">
+    <h2 data-t="specH">Systemanforderungen</h2>
+    <p class="sub" data-t="specSub">ArukaStudio läuft komplett auf deinem PC – je stärker der PC, desto schneller die KI.</p>
+    <div class="specs">
+      <div class="spec"><h3 data-t="minH">Mindestens</h3><dl>
+        <dt data-t="kOs">System</dt><dd data-t="minOs">Windows 10 oder 11 (64-Bit)</dd>
+        <dt data-t="kCpu">Prozessor</dt><dd data-t="minCpu">64-Bit, 2 Kerne</dd>
+        <dt data-t="kRam">Arbeitsspeicher</dt><dd>8 GB RAM</dd>
+        <dt data-t="kGpu">Grafik</dt><dd data-t="minGpu">Grafikkarte mit Vulkan-Unterstützung – auch eingebaute Intel/AMD-Grafik (für den Hochskalierer)</dd>
+        <dt data-t="kDisk">Speicher</dt><dd data-t="minDisk">3 GB frei + Platz für deine Videos</dd>
+        <dt data-t="kNet">Internet</dt><dd data-t="minNet">Für den Download, das Einrichten der KI beim ersten Start und Updates</dd>
+      </dl></div>
+      <div class="spec rec"><h3><span data-t="recH">Empfohlen</span> <span class="tag" data-t="recTag">FLÜSSIG</span></h3><dl>
+        <dt data-t="kOs">System</dt><dd data-t="recOs">Windows 11 (64-Bit)</dd>
+        <dt data-t="kCpu">Prozessor</dt><dd data-t="recCpu">4+ Kerne, z. B. Intel Core i5 / AMD Ryzen 5</dd>
+        <dt data-t="kRam">Arbeitsspeicher</dt><dd>16 GB RAM</dd>
+        <dt data-t="kGpu">Grafik</dt><dd data-t="recGpu">Eigene Grafikkarte, z. B. NVIDIA GTX 1060 / AMD RX 580 oder neuer</dd>
+        <dt data-t="kDisk">Speicher</dt><dd data-t="recDisk">SSD mit 10 GB frei</dd>
+        <dt data-t="kNet">Internet</dt><dd data-t="recNet">Normale Verbindung reicht</dd>
+      </dl></div>
+    </div>
+    <p class="specnote" data-t="specNote">Kompressor, Untertitel und Shorts Maker laufen auf jedem PC, der die Mindestanforderungen erfüllt – auf schwächeren PCs dauert es nur länger. Microsoft Edge ist auf Windows 10/11 schon vorinstalliert und wird von ArukaStudio für das Fenster genutzt.</p>
+  </section>
+
+  <section id="faq">
+    <h2 data-t="faqH">Fragen</h2>
+    <div class="faq">
+      <details><summary data-t="q1">Auf wie vielen PCs kann ich ArukaStudio nutzen?</summary><p data-t="a1">Eine Lizenz gilt für einen PC. Neu installieren auf demselben PC geht jederzeit, ohne neuen Schlüssel.</p></details>
+      <details><summary data-t="q2">Was ist, wenn ich einen neuen PC kaufe oder Windows neu installiere?</summary><p data-t="a2">Dann melde dich auf Discord mit deiner neuen Geräte-ID – wir helfen dir weiter.</p></details>
+      <details><summary data-t="q3">Kosten Updates extra?</summary><p data-t="a3">Nein. Alle Updates sind inklusive. ArukaStudio zeigt dir oben in der App an, wenn es etwas Neues gibt.</p></details>
+      <details><summary data-t="q4">Brauche ich eine gute Grafikkarte?</summary><p data-t="a4">Nein. Der Hochskalierer braucht nur eine Grafik mit Vulkan-Unterstützung – das haben fast alle PCs, auch mit eingebauter Intel- oder AMD-Grafik. Untertitel und Shorts Maker laufen über den Prozessor; je stärker der, desto schneller. Mehr dazu oben bei den Systemanforderungen.</p></details>
+      <details><summary data-t="q5">Kann ich es vor dem Kauf installieren?</summary><p data-t="a5">Ja. Du kannst ArukaStudio jederzeit kostenlos herunterladen und installieren. Benutzen kannst du die Werkzeuge nach dem Freischalten.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 ArukaStudio · <a href="https://discord.gg/FppCZ9S7xJ" target="_blank" rel="noopener">Discord</a>
+</footer>
+
+<script>
+const EN={
+kicker:"Creator tools for Windows",h1a:"Your videos.",h1b:"Done faster.",
+lead:"Shrink videos, sharpen images with AI, automatic subtitles and TikToks from long videos – all in one app, all on your own PC.",
+dl:"Download for free",buy:"Buy on Discord",meta:"Windows 10 / 11 · English & Deutsch · Activate with a license key",
+toolsH:"Four tools. One app.",toolsSub:"No subscription, no uploads to some cloud – your files stay on your PC.",
+t1:"Compressor",t1p:"Make videos, images and music smaller – usually 50–80% smaller with no visible difference.",
+t1a:"Pick a target size, e.g. 10 MB for Discord",t1b:"MP4, JPG, PNG, WebP, MP3",
+t2:"Upscaler",ai:"AI",t2p:"Make blurry or small images sharper and 2× or 4× larger with AI.",t2a:"For photos and anime/drawings",t2b:"Uses your graphics card",
+t3:"Subtitles",t3p:"The AI listens and writes subtitles automatically – with an editor to correct and style them.",
+t3a:"Styles like TikTok, karaoke, neon",t3b:"Burn into the video or save as SRT",
+t4:"Shorts Maker",t4p:"Finds the best moments in long videos and turns them into ready-made TikToks, Reels and Shorts.",
+t4a:"Vertical 9:16 with face tracking",t4b:"Subtitles included",
+p1:"Everything local",p1s:"Your videos never leave your PC.",p2:"Pay once",p2s:"No subscription. Yours forever.",p3:"Updates included",p3s:"New features with one click.",
+priceH:"One price. Forever.",priceSub:"Download ArukaStudio for free and activate it when you buy.",lifetime:"Lifetime license",once:"one-time · no subscription",
+pr1:"All 4 tools",pr2:"All future updates",pr3:"English & Deutsch",pr4:"Personal support on Discord",buy2:"Buy now on Discord",
+howH:"It's that easy",howSub:"Ready in a few minutes.",
+s1:"Download & install",s1p:"Get the setup, run it, choose language and folder – done.",
+s2:"Buy on Discord",s2p:"Send us the device ID that ArukaStudio shows you on start.",
+s3:"Paste your key",s3p:"You'll get your license key – paste it and get started.",
+ssH:"Windows shows a warning?",ssP:"For new programs, Windows sometimes shows “Windows protected your PC”. Click “More info” and then “Run anyway”.",
+faqH:"Questions",
+q1:"How many PCs can I use ArukaStudio on?",a1:"One license is valid for one PC. Reinstalling on the same PC works any time, without a new key.",
+q2:"What if I get a new PC or reinstall Windows?",a2:"Just message us on Discord with your new device ID – we'll help you out.",
+q3:"Do updates cost extra?",a3:"No. All updates are included. ArukaStudio tells you at the top of the app when something new is available.",
+q4:"Do I need a good graphics card?",a4:"No. The upscaler only needs graphics with Vulkan support – almost every PC has that, including built-in Intel or AMD graphics. Subtitles and Shorts Maker run on the processor; the stronger it is, the faster. See the system requirements above.",
+q5:"Can I install it before buying?",a5:"Yes. You can download and install ArukaStudio for free any time. The tools work once it's activated.",
+specH:"System requirements",specSub:"ArukaStudio runs entirely on your PC – the stronger the PC, the faster the AI.",
+minH:"Minimum",recH:"Recommended",recTag:"SMOOTH",kOs:"System",kCpu:"Processor",kRam:"Memory",kGpu:"Graphics",kDisk:"Storage",kNet:"Internet",
+minOs:"Windows 10 or 11 (64-bit)",minCpu:"64-bit, 2 cores",minGpu:"Graphics with Vulkan support – built-in Intel/AMD graphics work too (for the upscaler)",
+minDisk:"3 GB free + space for your videos",minNet:"For the download, setting up the AI on first start, and updates",
+recOs:"Windows 11 (64-bit)",recCpu:"4+ cores, e.g. Intel Core i5 / AMD Ryzen 5",recGpu:"Dedicated graphics card, e.g. NVIDIA GTX 1060 / AMD RX 580 or newer",
+recDisk:"SSD with 10 GB free",recNet:"A normal connection is enough",
+specNote:"Compressor, subtitles and Shorts Maker run on any PC that meets the minimum requirements – it just takes longer on weaker PCs. Microsoft Edge comes preinstalled on Windows 10/11 and is used by ArukaStudio for its window."
+};
+const DE={};
+document.querySelectorAll("[data-t]").forEach(e=>DE[e.dataset.t]=e.innerHTML);
+function setLang(l){
+  const d=l==="en"?EN:DE;
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(v!==undefined){if(l==="en")e.textContent=v;else e.innerHTML=v}});
+  document.documentElement.lang=l;
+  document.title=l==="en"?"ArukaStudio – Creator tools for Windows":"ArukaStudio – Creator Tools für Windows";
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  try{localStorage.setItem("aruka-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let start="de";
+try{start=localStorage.getItem("aruka-lang")||((navigator.language||"de").toLowerCase().startsWith("de")?"de":"en")}catch(e){}
+setLang(start);
+</script>
+</body>
+</html>
